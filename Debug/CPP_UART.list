@@ -1,0 +1,702 @@
+
+CPP_UART.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .isr_vector   00000188  08000000  08000000  00001000  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  1 .text         000003cc  08000188  08000188  00001188  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .rodata       00000010  08000554  08000554  00001554  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  3 .ARM.extab    00000000  08000564  08000564  0000156c  2**0
+                  CONTENTS, READONLY
+  4 .ARM          00000000  08000564  08000564  0000156c  2**0
+                  CONTENTS, READONLY
+  5 .preinit_array 00000000  08000564  0800056c  0000156c  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  6 .init_array   00000004  08000564  08000564  00001564  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  7 .fini_array   00000004  08000568  08000568  00001568  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  8 .data         00000000  20000000  20000000  0000156c  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 .ccmram       00000000  10000000  10000000  0000156c  2**0
+                  CONTENTS
+ 10 .bss          0000001c  20000000  20000000  00002000  2**2
+                  ALLOC
+ 11 ._user_heap_stack 00000604  2000001c  2000001c  00002000  2**0
+                  ALLOC
+ 12 .ARM.attributes 00000030  00000000  00000000  0000156c  2**0
+                  CONTENTS, READONLY
+ 13 .debug_info   00000b43  00000000  00000000  0000159c  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 14 .debug_abbrev 00000554  00000000  00000000  000020df  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 15 .debug_aranges 000000d0  00000000  00000000  00002638  2**3
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 16 .debug_rnglists 00000085  00000000  00000000  00002708  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 17 .debug_macro  000185d3  00000000  00000000  0000278d  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 18 .debug_line   000017ea  00000000  00000000  0001ad60  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 19 .debug_str    00088b60  00000000  00000000  0001c54a  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 20 .comment      00000043  00000000  00000000  000a50aa  2**0
+                  CONTENTS, READONLY
+ 21 .debug_frame  000001bc  00000000  00000000  000a50f0  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 22 .debug_line_str 0000005f  00000000  00000000  000a52ac  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+
+Disassembly of section .text:
+
+08000188 <__do_global_dtors_aux>:
+ 8000188:	b510      	push	{r4, lr}
+ 800018a:	4c05      	ldr	r4, [pc, #20]	@ (80001a0 <__do_global_dtors_aux+0x18>)
+ 800018c:	7823      	ldrb	r3, [r4, #0]
+ 800018e:	b933      	cbnz	r3, 800019e <__do_global_dtors_aux+0x16>
+ 8000190:	4b04      	ldr	r3, [pc, #16]	@ (80001a4 <__do_global_dtors_aux+0x1c>)
+ 8000192:	b113      	cbz	r3, 800019a <__do_global_dtors_aux+0x12>
+ 8000194:	4804      	ldr	r0, [pc, #16]	@ (80001a8 <__do_global_dtors_aux+0x20>)
+ 8000196:	f3af 8000 	nop.w
+ 800019a:	2301      	movs	r3, #1
+ 800019c:	7023      	strb	r3, [r4, #0]
+ 800019e:	bd10      	pop	{r4, pc}
+ 80001a0:	20000000 	.word	0x20000000
+ 80001a4:	00000000 	.word	0x00000000
+ 80001a8:	0800053c 	.word	0x0800053c
+
+080001ac <frame_dummy>:
+ 80001ac:	b508      	push	{r3, lr}
+ 80001ae:	4b03      	ldr	r3, [pc, #12]	@ (80001bc <frame_dummy+0x10>)
+ 80001b0:	b11b      	cbz	r3, 80001ba <frame_dummy+0xe>
+ 80001b2:	4903      	ldr	r1, [pc, #12]	@ (80001c0 <frame_dummy+0x14>)
+ 80001b4:	4803      	ldr	r0, [pc, #12]	@ (80001c4 <frame_dummy+0x18>)
+ 80001b6:	f3af 8000 	nop.w
+ 80001ba:	bd08      	pop	{r3, pc}
+ 80001bc:	00000000 	.word	0x00000000
+ 80001c0:	20000004 	.word	0x20000004
+ 80001c4:	0800053c 	.word	0x0800053c
+
+080001c8 <_ZN10RCC_Config10enableGPIOEc>:
+ */
+
+#include "RCC_Config.h"
+
+// RCC Base Class
+void RCC_Config :: enableGPIO(char port){
+ 80001c8:	b480      	push	{r7}
+ 80001ca:	b083      	sub	sp, #12
+ 80001cc:	af00      	add	r7, sp, #0
+ 80001ce:	6078      	str	r0, [r7, #4]
+ 80001d0:	460b      	mov	r3, r1
+ 80001d2:	70fb      	strb	r3, [r7, #3]
+
+    	switch (port)
+ 80001d4:	78fb      	ldrb	r3, [r7, #3]
+ 80001d6:	3b41      	subs	r3, #65	@ 0x41
+ 80001d8:	2b03      	cmp	r3, #3
+ 80001da:	d827      	bhi.n	800022c <_ZN10RCC_Config10enableGPIOEc+0x64>
+ 80001dc:	a201      	add	r2, pc, #4	@ (adr r2, 80001e4 <_ZN10RCC_Config10enableGPIOEc+0x1c>)
+ 80001de:	f852 f023 	ldr.w	pc, [r2, r3, lsl #2]
+ 80001e2:	bf00      	nop
+ 80001e4:	080001f5 	.word	0x080001f5
+ 80001e8:	08000203 	.word	0x08000203
+ 80001ec:	08000211 	.word	0x08000211
+ 80001f0:	0800021f 	.word	0x0800021f
+    			#ifdef STM32F072xB
+    				RCC->AHBENR |= (1<<17);
+    			#elif defined STM32G071xx
+    				RCC->IOPENR |= (1<<0);
+    			#elif defined STM32F407xx
+    				RCC->AHB1ENR |= (1<<0);
+ 80001f4:	4b11      	ldr	r3, [pc, #68]	@ (800023c <_ZN10RCC_Config10enableGPIOEc+0x74>)
+ 80001f6:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 80001f8:	4a10      	ldr	r2, [pc, #64]	@ (800023c <_ZN10RCC_Config10enableGPIOEc+0x74>)
+ 80001fa:	f043 0301 	orr.w	r3, r3, #1
+ 80001fe:	6313      	str	r3, [r2, #48]	@ 0x30
+    			#endif
+    			break;
+ 8000200:	e015      	b.n	800022e <_ZN10RCC_Config10enableGPIOEc+0x66>
+    			#ifdef STM32F072xB
+    				RCC->AHBENR |= (1 << 18);
+    			#elif defined STM32G071xx
+    				RCC->IOPENR |= (1<<0);
+    			#elif defined STM32F407xx
+    				RCC->AHB1ENR |= (1<<1);
+ 8000202:	4b0e      	ldr	r3, [pc, #56]	@ (800023c <_ZN10RCC_Config10enableGPIOEc+0x74>)
+ 8000204:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 8000206:	4a0d      	ldr	r2, [pc, #52]	@ (800023c <_ZN10RCC_Config10enableGPIOEc+0x74>)
+ 8000208:	f043 0302 	orr.w	r3, r3, #2
+ 800020c:	6313      	str	r3, [r2, #48]	@ 0x30
+    			#endif
+    			break;
+ 800020e:	e00e      	b.n	800022e <_ZN10RCC_Config10enableGPIOEc+0x66>
+    			#ifdef STM32F072xB
+    				RCC->AHBENR |= (1 << 19);
+    			#elif defined STM32G071xx
+    				RCC->IOPENR |= (1<<0);
+    			#elif defined STM32F407xx
+    				RCC->AHB1ENR |= (1<<2);
+ 8000210:	4b0a      	ldr	r3, [pc, #40]	@ (800023c <_ZN10RCC_Config10enableGPIOEc+0x74>)
+ 8000212:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 8000214:	4a09      	ldr	r2, [pc, #36]	@ (800023c <_ZN10RCC_Config10enableGPIOEc+0x74>)
+ 8000216:	f043 0304 	orr.w	r3, r3, #4
+ 800021a:	6313      	str	r3, [r2, #48]	@ 0x30
+    			#endif
+    			break;
+ 800021c:	e007      	b.n	800022e <_ZN10RCC_Config10enableGPIOEc+0x66>
+    			#ifdef STM32F072xB
+    				RCC->AHBENR |= (1 << 19);
+    			#elif defined STM32G071xx
+    				RCC->IOPENR |= (1<<0);
+    			#elif defined STM32F407xx
+    				RCC->AHB1ENR |= (1<<3);
+ 800021e:	4b07      	ldr	r3, [pc, #28]	@ (800023c <_ZN10RCC_Config10enableGPIOEc+0x74>)
+ 8000220:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+ 8000222:	4a06      	ldr	r2, [pc, #24]	@ (800023c <_ZN10RCC_Config10enableGPIOEc+0x74>)
+ 8000224:	f043 0308 	orr.w	r3, r3, #8
+ 8000228:	6313      	str	r3, [r2, #48]	@ 0x30
+    			#endif
+    			break;
+ 800022a:	e000      	b.n	800022e <_ZN10RCC_Config10enableGPIOEc+0x66>
+
+    		default:
+    			break;
+ 800022c:	bf00      	nop
+
+        }
+    }
+ 800022e:	bf00      	nop
+ 8000230:	370c      	adds	r7, #12
+ 8000232:	46bd      	mov	sp, r7
+ 8000234:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 8000238:	4770      	bx	lr
+ 800023a:	bf00      	nop
+ 800023c:	40023800 	.word	0x40023800
+
+08000240 <_ZN10RCC_Config10enableUARTEv>:
+                __NOP(); // Simple delay loop for Cortex-M0+
+            }
+        }
+
+void RCC_Config :: enableUART()
+{
+ 8000240:	b480      	push	{r7}
+ 8000242:	b083      	sub	sp, #12
+ 8000244:	af00      	add	r7, sp, #0
+ 8000246:	6078      	str	r0, [r7, #4]
+	RCC->APB1ENR |= (1 << 17);  // USART2
+ 8000248:	4b05      	ldr	r3, [pc, #20]	@ (8000260 <_ZN10RCC_Config10enableUARTEv+0x20>)
+ 800024a:	6c1b      	ldr	r3, [r3, #64]	@ 0x40
+ 800024c:	4a04      	ldr	r2, [pc, #16]	@ (8000260 <_ZN10RCC_Config10enableUARTEv+0x20>)
+ 800024e:	f443 3300 	orr.w	r3, r3, #131072	@ 0x20000
+ 8000252:	6413      	str	r3, [r2, #64]	@ 0x40
+
+}
+ 8000254:	bf00      	nop
+ 8000256:	370c      	adds	r7, #12
+ 8000258:	46bd      	mov	sp, r7
+ 800025a:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 800025e:	4770      	bx	lr
+ 8000260:	40023800 	.word	0x40023800
+
+08000264 <_ZN11GPIO_Config7setModeEchh>:
+
+
+#include "gpio.hpp"
+
+void GPIO_Config :: setMode(char port, uint8_t pin, uint8_t mode)
+    {
+ 8000264:	b580      	push	{r7, lr}
+ 8000266:	b082      	sub	sp, #8
+ 8000268:	af00      	add	r7, sp, #0
+ 800026a:	6078      	str	r0, [r7, #4]
+ 800026c:	4608      	mov	r0, r1
+ 800026e:	4611      	mov	r1, r2
+ 8000270:	461a      	mov	r2, r3
+ 8000272:	4603      	mov	r3, r0
+ 8000274:	70fb      	strb	r3, [r7, #3]
+ 8000276:	460b      	mov	r3, r1
+ 8000278:	70bb      	strb	r3, [r7, #2]
+ 800027a:	4613      	mov	r3, r2
+ 800027c:	707b      	strb	r3, [r7, #1]
+      enableGPIO(port);
+ 800027e:	78fb      	ldrb	r3, [r7, #3]
+ 8000280:	4619      	mov	r1, r3
+ 8000282:	6878      	ldr	r0, [r7, #4]
+ 8000284:	f7ff ffa0 	bl	80001c8 <_ZN10RCC_Config10enableGPIOEc>
+    	switch (port)
+ 8000288:	78fb      	ldrb	r3, [r7, #3]
+ 800028a:	3b41      	subs	r3, #65	@ 0x41
+ 800028c:	2b03      	cmp	r3, #3
+ 800028e:	d86b      	bhi.n	8000368 <_ZN11GPIO_Config7setModeEchh+0x104>
+ 8000290:	a201      	add	r2, pc, #4	@ (adr r2, 8000298 <_ZN11GPIO_Config7setModeEchh+0x34>)
+ 8000292:	f852 f023 	ldr.w	pc, [r2, r3, lsl #2]
+ 8000296:	bf00      	nop
+ 8000298:	080002a9 	.word	0x080002a9
+ 800029c:	080002d9 	.word	0x080002d9
+ 80002a0:	08000309 	.word	0x08000309
+ 80002a4:	08000339 	.word	0x08000339
+    	{
+    		case 'A':
+    			GPIOA->MODER &= ~(3 << (pin*2));
+ 80002a8:	4b32      	ldr	r3, [pc, #200]	@ (8000374 <_ZN11GPIO_Config7setModeEchh+0x110>)
+ 80002aa:	681b      	ldr	r3, [r3, #0]
+ 80002ac:	78ba      	ldrb	r2, [r7, #2]
+ 80002ae:	0052      	lsls	r2, r2, #1
+ 80002b0:	2103      	movs	r1, #3
+ 80002b2:	fa01 f202 	lsl.w	r2, r1, r2
+ 80002b6:	43d2      	mvns	r2, r2
+ 80002b8:	4611      	mov	r1, r2
+ 80002ba:	4a2e      	ldr	r2, [pc, #184]	@ (8000374 <_ZN11GPIO_Config7setModeEchh+0x110>)
+ 80002bc:	400b      	ands	r3, r1
+ 80002be:	6013      	str	r3, [r2, #0]
+    			GPIOA->MODER |= (mode << (pin*2));
+ 80002c0:	4b2c      	ldr	r3, [pc, #176]	@ (8000374 <_ZN11GPIO_Config7setModeEchh+0x110>)
+ 80002c2:	681b      	ldr	r3, [r3, #0]
+ 80002c4:	7879      	ldrb	r1, [r7, #1]
+ 80002c6:	78ba      	ldrb	r2, [r7, #2]
+ 80002c8:	0052      	lsls	r2, r2, #1
+ 80002ca:	fa01 f202 	lsl.w	r2, r1, r2
+ 80002ce:	4611      	mov	r1, r2
+ 80002d0:	4a28      	ldr	r2, [pc, #160]	@ (8000374 <_ZN11GPIO_Config7setModeEchh+0x110>)
+ 80002d2:	430b      	orrs	r3, r1
+ 80002d4:	6013      	str	r3, [r2, #0]
+    			break;
+ 80002d6:	e048      	b.n	800036a <_ZN11GPIO_Config7setModeEchh+0x106>
+    		case 'B':
+    			GPIOB->MODER &= ~(3 << (pin*2));
+ 80002d8:	4b27      	ldr	r3, [pc, #156]	@ (8000378 <_ZN11GPIO_Config7setModeEchh+0x114>)
+ 80002da:	681b      	ldr	r3, [r3, #0]
+ 80002dc:	78ba      	ldrb	r2, [r7, #2]
+ 80002de:	0052      	lsls	r2, r2, #1
+ 80002e0:	2103      	movs	r1, #3
+ 80002e2:	fa01 f202 	lsl.w	r2, r1, r2
+ 80002e6:	43d2      	mvns	r2, r2
+ 80002e8:	4611      	mov	r1, r2
+ 80002ea:	4a23      	ldr	r2, [pc, #140]	@ (8000378 <_ZN11GPIO_Config7setModeEchh+0x114>)
+ 80002ec:	400b      	ands	r3, r1
+ 80002ee:	6013      	str	r3, [r2, #0]
+    			GPIOB->MODER |= (mode << (pin*2));
+ 80002f0:	4b21      	ldr	r3, [pc, #132]	@ (8000378 <_ZN11GPIO_Config7setModeEchh+0x114>)
+ 80002f2:	681b      	ldr	r3, [r3, #0]
+ 80002f4:	7879      	ldrb	r1, [r7, #1]
+ 80002f6:	78ba      	ldrb	r2, [r7, #2]
+ 80002f8:	0052      	lsls	r2, r2, #1
+ 80002fa:	fa01 f202 	lsl.w	r2, r1, r2
+ 80002fe:	4611      	mov	r1, r2
+ 8000300:	4a1d      	ldr	r2, [pc, #116]	@ (8000378 <_ZN11GPIO_Config7setModeEchh+0x114>)
+ 8000302:	430b      	orrs	r3, r1
+ 8000304:	6013      	str	r3, [r2, #0]
+    			break;
+ 8000306:	e030      	b.n	800036a <_ZN11GPIO_Config7setModeEchh+0x106>
+    		case 'C':
+    			GPIOC->MODER &= ~(3 << (pin*2));
+ 8000308:	4b1c      	ldr	r3, [pc, #112]	@ (800037c <_ZN11GPIO_Config7setModeEchh+0x118>)
+ 800030a:	681b      	ldr	r3, [r3, #0]
+ 800030c:	78ba      	ldrb	r2, [r7, #2]
+ 800030e:	0052      	lsls	r2, r2, #1
+ 8000310:	2103      	movs	r1, #3
+ 8000312:	fa01 f202 	lsl.w	r2, r1, r2
+ 8000316:	43d2      	mvns	r2, r2
+ 8000318:	4611      	mov	r1, r2
+ 800031a:	4a18      	ldr	r2, [pc, #96]	@ (800037c <_ZN11GPIO_Config7setModeEchh+0x118>)
+ 800031c:	400b      	ands	r3, r1
+ 800031e:	6013      	str	r3, [r2, #0]
+    			GPIOC->MODER |= (mode << (pin*2));
+ 8000320:	4b16      	ldr	r3, [pc, #88]	@ (800037c <_ZN11GPIO_Config7setModeEchh+0x118>)
+ 8000322:	681b      	ldr	r3, [r3, #0]
+ 8000324:	7879      	ldrb	r1, [r7, #1]
+ 8000326:	78ba      	ldrb	r2, [r7, #2]
+ 8000328:	0052      	lsls	r2, r2, #1
+ 800032a:	fa01 f202 	lsl.w	r2, r1, r2
+ 800032e:	4611      	mov	r1, r2
+ 8000330:	4a12      	ldr	r2, [pc, #72]	@ (800037c <_ZN11GPIO_Config7setModeEchh+0x118>)
+ 8000332:	430b      	orrs	r3, r1
+ 8000334:	6013      	str	r3, [r2, #0]
+    			break;
+ 8000336:	e018      	b.n	800036a <_ZN11GPIO_Config7setModeEchh+0x106>
+    		case 'D':
+    			GPIOD->MODER &= ~(3 << (pin*2));
+ 8000338:	4b11      	ldr	r3, [pc, #68]	@ (8000380 <_ZN11GPIO_Config7setModeEchh+0x11c>)
+ 800033a:	681b      	ldr	r3, [r3, #0]
+ 800033c:	78ba      	ldrb	r2, [r7, #2]
+ 800033e:	0052      	lsls	r2, r2, #1
+ 8000340:	2103      	movs	r1, #3
+ 8000342:	fa01 f202 	lsl.w	r2, r1, r2
+ 8000346:	43d2      	mvns	r2, r2
+ 8000348:	4611      	mov	r1, r2
+ 800034a:	4a0d      	ldr	r2, [pc, #52]	@ (8000380 <_ZN11GPIO_Config7setModeEchh+0x11c>)
+ 800034c:	400b      	ands	r3, r1
+ 800034e:	6013      	str	r3, [r2, #0]
+    			GPIOD->MODER |= (mode << (pin*2));
+ 8000350:	4b0b      	ldr	r3, [pc, #44]	@ (8000380 <_ZN11GPIO_Config7setModeEchh+0x11c>)
+ 8000352:	681b      	ldr	r3, [r3, #0]
+ 8000354:	7879      	ldrb	r1, [r7, #1]
+ 8000356:	78ba      	ldrb	r2, [r7, #2]
+ 8000358:	0052      	lsls	r2, r2, #1
+ 800035a:	fa01 f202 	lsl.w	r2, r1, r2
+ 800035e:	4611      	mov	r1, r2
+ 8000360:	4a07      	ldr	r2, [pc, #28]	@ (8000380 <_ZN11GPIO_Config7setModeEchh+0x11c>)
+ 8000362:	430b      	orrs	r3, r1
+ 8000364:	6013      	str	r3, [r2, #0]
+    			break;
+ 8000366:	e000      	b.n	800036a <_ZN11GPIO_Config7setModeEchh+0x106>
+
+    		default:
+    			break;
+ 8000368:	bf00      	nop
+
+        }
+    }
+ 800036a:	bf00      	nop
+ 800036c:	3708      	adds	r7, #8
+ 800036e:	46bd      	mov	sp, r7
+ 8000370:	bd80      	pop	{r7, pc}
+ 8000372:	bf00      	nop
+ 8000374:	40020000 	.word	0x40020000
+ 8000378:	40020400 	.word	0x40020400
+ 800037c:	40020800 	.word	0x40020800
+ 8000380:	40020c00 	.word	0x40020c00
+
+08000384 <main>:
+    //USART2->RDR; // Read received data to clear interrupt flag
+}
+ *
+ */
+
+int main() {
+ 8000384:	b580      	push	{r7, lr}
+ 8000386:	b082      	sub	sp, #8
+ 8000388:	af00      	add	r7, sp, #0
+	UART_Config uart;
+	uart.uart2_init();
+ 800038a:	1d3b      	adds	r3, r7, #4
+ 800038c:	4618      	mov	r0, r3
+ 800038e:	f000 f809 	bl	80003a4 <_ZN11UART_Config10uart2_initEv>
+	while(1)
+	  {
+		uart.uart2_send_string("\r\nUart in CPP\n");
+ 8000392:	1d3b      	adds	r3, r7, #4
+ 8000394:	4902      	ldr	r1, [pc, #8]	@ (80003a0 <main+0x1c>)
+ 8000396:	4618      	mov	r0, r3
+ 8000398:	f000 f86a 	bl	8000470 <_ZN11UART_Config17uart2_send_stringEPc>
+ 800039c:	e7f9      	b.n	8000392 <main+0xe>
+ 800039e:	bf00      	nop
+ 80003a0:	08000554 	.word	0x08000554
+
+080003a4 <_ZN11UART_Config10uart2_initEv>:
+#define GPIO_INPUT   0x0
+#define GPIO_OUTPUT  0x1
+#define GPIO_AF      0x2
+#define GPIO_ANALOG  0x3
+  void UART_Config :: uart2_init(void)
+  {
+ 80003a4:	b580      	push	{r7, lr}
+ 80003a6:	b082      	sub	sp, #8
+ 80003a8:	af00      	add	r7, sp, #0
+ 80003aa:	6078      	str	r0, [r7, #4]
+
+	enableUART();
+ 80003ac:	6878      	ldr	r0, [r7, #4]
+ 80003ae:	f7ff ff47 	bl	8000240 <_ZN10RCC_Config10enableUARTEv>
+
+	setMode('A',2,GPIO_AF);
+ 80003b2:	2302      	movs	r3, #2
+ 80003b4:	2202      	movs	r2, #2
+ 80003b6:	2141      	movs	r1, #65	@ 0x41
+ 80003b8:	6878      	ldr	r0, [r7, #4]
+ 80003ba:	f7ff ff53 	bl	8000264 <_ZN11GPIO_Config7setModeEchh>
+	setMode('A',3,GPIO_AF);
+ 80003be:	2302      	movs	r3, #2
+ 80003c0:	2203      	movs	r2, #3
+ 80003c2:	2141      	movs	r1, #65	@ 0x41
+ 80003c4:	6878      	ldr	r0, [r7, #4]
+ 80003c6:	f7ff ff4d 	bl	8000264 <_ZN11GPIO_Config7setModeEchh>
+
+        //clear the bits and then set AF for PA2
+        GPIOA->AFR[0] &= ~(0xF << (4 * 2));   // Clear PA2
+ 80003ca:	4b18      	ldr	r3, [pc, #96]	@ (800042c <_ZN11UART_Config10uart2_initEv+0x88>)
+ 80003cc:	6a1b      	ldr	r3, [r3, #32]
+ 80003ce:	4a17      	ldr	r2, [pc, #92]	@ (800042c <_ZN11UART_Config10uart2_initEv+0x88>)
+ 80003d0:	f423 6370 	bic.w	r3, r3, #3840	@ 0xf00
+ 80003d4:	6213      	str	r3, [r2, #32]
+        GPIOA->AFR[0] |= (7 << 8);   // PA2 -> AF7 is USART2_TX  ; AFR[0] = AFRL for PA0 to PA7
+ 80003d6:	4b15      	ldr	r3, [pc, #84]	@ (800042c <_ZN11UART_Config10uart2_initEv+0x88>)
+ 80003d8:	6a1b      	ldr	r3, [r3, #32]
+ 80003da:	4a14      	ldr	r2, [pc, #80]	@ (800042c <_ZN11UART_Config10uart2_initEv+0x88>)
+ 80003dc:	f443 63e0 	orr.w	r3, r3, #1792	@ 0x700
+ 80003e0:	6213      	str	r3, [r2, #32]
+
+        //clear and then set for PA3
+        GPIOA->AFR[0] &= ~(0xF << (4 * 3));   // Clear PA3
+ 80003e2:	4b12      	ldr	r3, [pc, #72]	@ (800042c <_ZN11UART_Config10uart2_initEv+0x88>)
+ 80003e4:	6a1b      	ldr	r3, [r3, #32]
+ 80003e6:	4a11      	ldr	r2, [pc, #68]	@ (800042c <_ZN11UART_Config10uart2_initEv+0x88>)
+ 80003e8:	f423 4370 	bic.w	r3, r3, #61440	@ 0xf000
+ 80003ec:	6213      	str	r3, [r2, #32]
+        GPIOA->AFR[0] |= (7 << 12);  // PA3
+ 80003ee:	4b0f      	ldr	r3, [pc, #60]	@ (800042c <_ZN11UART_Config10uart2_initEv+0x88>)
+ 80003f0:	6a1b      	ldr	r3, [r3, #32]
+ 80003f2:	4a0e      	ldr	r2, [pc, #56]	@ (800042c <_ZN11UART_Config10uart2_initEv+0x88>)
+ 80003f4:	f443 43e0 	orr.w	r3, r3, #28672	@ 0x7000
+ 80003f8:	6213      	str	r3, [r2, #32]
+
+        //16MHz clk freq, 115200 baudrate ; 16000000/115200=138 = 0x8A ; 16000000/9600 = 1666 = 0x0682
+        USART2->BRR = 0x8A; //(working=0x682 for 9600 baud rate); //0x16C;
+ 80003fa:	4b0d      	ldr	r3, [pc, #52]	@ (8000430 <_ZN11UART_Config10uart2_initEv+0x8c>)
+ 80003fc:	228a      	movs	r2, #138	@ 0x8a
+ 80003fe:	609a      	str	r2, [r3, #8]
+        USART2->CR1 |= USART_CR1_TE ;
+ 8000400:	4b0b      	ldr	r3, [pc, #44]	@ (8000430 <_ZN11UART_Config10uart2_initEv+0x8c>)
+ 8000402:	68db      	ldr	r3, [r3, #12]
+ 8000404:	4a0a      	ldr	r2, [pc, #40]	@ (8000430 <_ZN11UART_Config10uart2_initEv+0x8c>)
+ 8000406:	f043 0308 	orr.w	r3, r3, #8
+ 800040a:	60d3      	str	r3, [r2, #12]
+        USART2->CR1 |= USART_CR1_RE ;
+ 800040c:	4b08      	ldr	r3, [pc, #32]	@ (8000430 <_ZN11UART_Config10uart2_initEv+0x8c>)
+ 800040e:	68db      	ldr	r3, [r3, #12]
+ 8000410:	4a07      	ldr	r2, [pc, #28]	@ (8000430 <_ZN11UART_Config10uart2_initEv+0x8c>)
+ 8000412:	f043 0304 	orr.w	r3, r3, #4
+ 8000416:	60d3      	str	r3, [r2, #12]
+        USART2->CR1 |= USART_CR1_UE ; // Transmitter Enable,Receiver Enable, USART Enable
+ 8000418:	4b05      	ldr	r3, [pc, #20]	@ (8000430 <_ZN11UART_Config10uart2_initEv+0x8c>)
+ 800041a:	68db      	ldr	r3, [r3, #12]
+ 800041c:	4a04      	ldr	r2, [pc, #16]	@ (8000430 <_ZN11UART_Config10uart2_initEv+0x8c>)
+ 800041e:	f443 5300 	orr.w	r3, r3, #8192	@ 0x2000
+ 8000422:	60d3      	str	r3, [r2, #12]
+
+  }
+ 8000424:	bf00      	nop
+ 8000426:	3708      	adds	r7, #8
+ 8000428:	46bd      	mov	sp, r7
+ 800042a:	bd80      	pop	{r7, pc}
+ 800042c:	40020000 	.word	0x40020000
+ 8000430:	40004400 	.word	0x40004400
+
+08000434 <_ZN11UART_Config15uart2_send_charEc>:
+  void UART_Config :: uart2_send_char(char c)
+  {
+ 8000434:	b480      	push	{r7}
+ 8000436:	b083      	sub	sp, #12
+ 8000438:	af00      	add	r7, sp, #0
+ 800043a:	6078      	str	r0, [r7, #4]
+ 800043c:	460b      	mov	r3, r1
+ 800043e:	70fb      	strb	r3, [r7, #3]
+
+    while (!(USART2->SR & USART_SR_TXE)); // TXE flag -> Transmit Data Register Empty -> 1 data transferred  ; 0 data not transferred
+ 8000440:	bf00      	nop
+ 8000442:	4b0a      	ldr	r3, [pc, #40]	@ (800046c <_ZN11UART_Config15uart2_send_charEc+0x38>)
+ 8000444:	681b      	ldr	r3, [r3, #0]
+ 8000446:	f003 0380 	and.w	r3, r3, #128	@ 0x80
+ 800044a:	2b00      	cmp	r3, #0
+ 800044c:	bf0c      	ite	eq
+ 800044e:	2301      	moveq	r3, #1
+ 8000450:	2300      	movne	r3, #0
+ 8000452:	b2db      	uxtb	r3, r3
+ 8000454:	2b00      	cmp	r3, #0
+ 8000456:	d1f4      	bne.n	8000442 <_ZN11UART_Config15uart2_send_charEc+0xe>
+    USART2->DR = c;
+ 8000458:	4a04      	ldr	r2, [pc, #16]	@ (800046c <_ZN11UART_Config15uart2_send_charEc+0x38>)
+ 800045a:	78fb      	ldrb	r3, [r7, #3]
+ 800045c:	6053      	str	r3, [r2, #4]
+  }
+ 800045e:	bf00      	nop
+ 8000460:	370c      	adds	r7, #12
+ 8000462:	46bd      	mov	sp, r7
+ 8000464:	f85d 7b04 	ldr.w	r7, [sp], #4
+ 8000468:	4770      	bx	lr
+ 800046a:	bf00      	nop
+ 800046c:	40004400 	.word	0x40004400
+
+08000470 <_ZN11UART_Config17uart2_send_stringEPc>:
+  void UART_Config :: uart2_send_string(char *s)
+  {
+ 8000470:	b580      	push	{r7, lr}
+ 8000472:	b082      	sub	sp, #8
+ 8000474:	af00      	add	r7, sp, #0
+ 8000476:	6078      	str	r0, [r7, #4]
+ 8000478:	6039      	str	r1, [r7, #0]
+    while (*s)
+ 800047a:	e007      	b.n	800048c <_ZN11UART_Config17uart2_send_stringEPc+0x1c>
+        {
+            uart2_send_char(*s++);
+ 800047c:	683b      	ldr	r3, [r7, #0]
+ 800047e:	1c5a      	adds	r2, r3, #1
+ 8000480:	603a      	str	r2, [r7, #0]
+ 8000482:	781b      	ldrb	r3, [r3, #0]
+ 8000484:	4619      	mov	r1, r3
+ 8000486:	6878      	ldr	r0, [r7, #4]
+ 8000488:	f7ff ffd4 	bl	8000434 <_ZN11UART_Config15uart2_send_charEc>
+    while (*s)
+ 800048c:	683b      	ldr	r3, [r7, #0]
+ 800048e:	781b      	ldrb	r3, [r3, #0]
+ 8000490:	2b00      	cmp	r3, #0
+ 8000492:	d1f3      	bne.n	800047c <_ZN11UART_Config17uart2_send_stringEPc+0xc>
+        }
+  }
+ 8000494:	bf00      	nop
+ 8000496:	bf00      	nop
+ 8000498:	3708      	adds	r7, #8
+ 800049a:	46bd      	mov	sp, r7
+ 800049c:	bd80      	pop	{r7, pc}
+	...
+
+080004a0 <Reset_Handler>:
+
+  .section .text.Reset_Handler
+  .weak Reset_Handler
+  .type Reset_Handler, %function
+Reset_Handler:
+  ldr   r0, =_estack
+ 80004a0:	480d      	ldr	r0, [pc, #52]	@ (80004d8 <LoopForever+0x2>)
+  mov   sp, r0          /* set stack pointer */
+ 80004a2:	4685      	mov	sp, r0
+/* Call the clock system initialization function.*/
+  bl  SystemInit
+ 80004a4:	f3af 8000 	nop.w
+
+/* Copy the data segment initializers from flash to SRAM */
+  ldr r0, =_sdata
+ 80004a8:	480c      	ldr	r0, [pc, #48]	@ (80004dc <LoopForever+0x6>)
+  ldr r1, =_edata
+ 80004aa:	490d      	ldr	r1, [pc, #52]	@ (80004e0 <LoopForever+0xa>)
+  ldr r2, =_sidata
+ 80004ac:	4a0d      	ldr	r2, [pc, #52]	@ (80004e4 <LoopForever+0xe>)
+  movs r3, #0
+ 80004ae:	2300      	movs	r3, #0
+  b LoopCopyDataInit
+ 80004b0:	e002      	b.n	80004b8 <LoopCopyDataInit>
+
+080004b2 <CopyDataInit>:
+
+CopyDataInit:
+  ldr r4, [r2, r3]
+ 80004b2:	58d4      	ldr	r4, [r2, r3]
+  str r4, [r0, r3]
+ 80004b4:	50c4      	str	r4, [r0, r3]
+  adds r3, r3, #4
+ 80004b6:	3304      	adds	r3, #4
+
+080004b8 <LoopCopyDataInit>:
+
+LoopCopyDataInit:
+  adds r4, r0, r3
+ 80004b8:	18c4      	adds	r4, r0, r3
+  cmp r4, r1
+ 80004ba:	428c      	cmp	r4, r1
+  bcc CopyDataInit
+ 80004bc:	d3f9      	bcc.n	80004b2 <CopyDataInit>
+
+/* Zero fill the bss segment. */
+  ldr r2, =_sbss
+ 80004be:	4a0a      	ldr	r2, [pc, #40]	@ (80004e8 <LoopForever+0x12>)
+  ldr r4, =_ebss
+ 80004c0:	4c0a      	ldr	r4, [pc, #40]	@ (80004ec <LoopForever+0x16>)
+  movs r3, #0
+ 80004c2:	2300      	movs	r3, #0
+  b LoopFillZerobss
+ 80004c4:	e001      	b.n	80004ca <LoopFillZerobss>
+
+080004c6 <FillZerobss>:
+
+FillZerobss:
+  str  r3, [r2]
+ 80004c6:	6013      	str	r3, [r2, #0]
+  adds r2, r2, #4
+ 80004c8:	3204      	adds	r2, #4
+
+080004ca <LoopFillZerobss>:
+
+LoopFillZerobss:
+  cmp r2, r4
+ 80004ca:	42a2      	cmp	r2, r4
+  bcc FillZerobss
+ 80004cc:	d3fb      	bcc.n	80004c6 <FillZerobss>
+
+
+/* Call static constructors */
+  bl __libc_init_array
+ 80004ce:	f000 f811 	bl	80004f4 <__libc_init_array>
+/* Call the application's entry point.*/
+
+  bl main
+ 80004d2:	f7ff ff57 	bl	8000384 <main>
+
+080004d6 <LoopForever>:
+
+LoopForever:
+  b LoopForever
+ 80004d6:	e7fe      	b.n	80004d6 <LoopForever>
+  ldr   r0, =_estack
+ 80004d8:	20020000 	.word	0x20020000
+  ldr r0, =_sdata
+ 80004dc:	20000000 	.word	0x20000000
+  ldr r1, =_edata
+ 80004e0:	20000000 	.word	0x20000000
+  ldr r2, =_sidata
+ 80004e4:	0800056c 	.word	0x0800056c
+  ldr r2, =_sbss
+ 80004e8:	20000000 	.word	0x20000000
+  ldr r4, =_ebss
+ 80004ec:	2000001c 	.word	0x2000001c
+
+080004f0 <ADC_IRQHandler>:
+ * @retval : None
+*/
+  .section .text.Default_Handler,"ax",%progbits
+Default_Handler:
+Infinite_Loop:
+  b Infinite_Loop
+ 80004f0:	e7fe      	b.n	80004f0 <ADC_IRQHandler>
+	...
+
+080004f4 <__libc_init_array>:
+ 80004f4:	b570      	push	{r4, r5, r6, lr}
+ 80004f6:	4d0d      	ldr	r5, [pc, #52]	@ (800052c <__libc_init_array+0x38>)
+ 80004f8:	4c0d      	ldr	r4, [pc, #52]	@ (8000530 <__libc_init_array+0x3c>)
+ 80004fa:	1b64      	subs	r4, r4, r5
+ 80004fc:	10a4      	asrs	r4, r4, #2
+ 80004fe:	2600      	movs	r6, #0
+ 8000500:	42a6      	cmp	r6, r4
+ 8000502:	d109      	bne.n	8000518 <__libc_init_array+0x24>
+ 8000504:	4d0b      	ldr	r5, [pc, #44]	@ (8000534 <__libc_init_array+0x40>)
+ 8000506:	4c0c      	ldr	r4, [pc, #48]	@ (8000538 <__libc_init_array+0x44>)
+ 8000508:	f000 f818 	bl	800053c <_init>
+ 800050c:	1b64      	subs	r4, r4, r5
+ 800050e:	10a4      	asrs	r4, r4, #2
+ 8000510:	2600      	movs	r6, #0
+ 8000512:	42a6      	cmp	r6, r4
+ 8000514:	d105      	bne.n	8000522 <__libc_init_array+0x2e>
+ 8000516:	bd70      	pop	{r4, r5, r6, pc}
+ 8000518:	f855 3b04 	ldr.w	r3, [r5], #4
+ 800051c:	4798      	blx	r3
+ 800051e:	3601      	adds	r6, #1
+ 8000520:	e7ee      	b.n	8000500 <__libc_init_array+0xc>
+ 8000522:	f855 3b04 	ldr.w	r3, [r5], #4
+ 8000526:	4798      	blx	r3
+ 8000528:	3601      	adds	r6, #1
+ 800052a:	e7f2      	b.n	8000512 <__libc_init_array+0x1e>
+ 800052c:	08000564 	.word	0x08000564
+ 8000530:	08000564 	.word	0x08000564
+ 8000534:	08000564 	.word	0x08000564
+ 8000538:	08000568 	.word	0x08000568
+
+0800053c <_init>:
+ 800053c:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 800053e:	bf00      	nop
+ 8000540:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 8000542:	bc08      	pop	{r3}
+ 8000544:	469e      	mov	lr, r3
+ 8000546:	4770      	bx	lr
+
+08000548 <_fini>:
+ 8000548:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+ 800054a:	bf00      	nop
+ 800054c:	bcf8      	pop	{r3, r4, r5, r6, r7}
+ 800054e:	bc08      	pop	{r3}
+ 8000550:	469e      	mov	lr, r3
+ 8000552:	4770      	bx	lr

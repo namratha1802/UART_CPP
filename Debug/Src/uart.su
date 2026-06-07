@@ -1,0 +1,3 @@
+../Src/uart.cpp:6:8:void UART_Config::uart2_init()	16	static
+../Src/uart.cpp:29:8:void UART_Config::uart2_send_char(char)	16	static
+../Src/uart.cpp:35:8:void UART_Config::uart2_send_string(char*)	16	static

@@ -1,0 +1,2 @@
+../Src/gpio.cpp:11:6:void GPIO_Config::setMode(char, uint8_t, uint8_t)	5
+../Src/gpio.cpp:39:6:void GPIO_Config::toggleGPIO(uint8_t)	1
